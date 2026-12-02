@@ -1,8 +1,13 @@
 ﻿using System;
 
-public class Class1
+namespace Assignment_3_ProgrammingFunds // Matches your folder name
 {
-	public Class1()
-	{
-	}
+    public class Course
+    {
+        // 1. Private fields (Encapsulation)
+        private string courseCode;
+        private string courseName;
+        private int credits;
+
+    }
 }
