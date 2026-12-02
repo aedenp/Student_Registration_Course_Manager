@@ -28,5 +28,13 @@ namespace Assignment_3_ProgrammingFunds // Matches your folder name
             set { credits = value; }
         }
 
+        // 3. Constructor
+        public Course(string courseCode, string courseName, int credits)
+        {
+            this.courseCode = courseCode;
+            this.courseName = courseName;
+            this.credits = credits;
+        }
+
     }
 }
