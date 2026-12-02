@@ -36,5 +36,14 @@ namespace Assignment_3_ProgrammingFunds // Matches your folder name
             this.credits = credits;
         }
 
+        // Displays the course details
+        public void DisplayCourseInfo()
+        {
+            Console.WriteLine($"Course Code : {CourseCode}");
+            Console.WriteLine($"Course Name : {CourseName}");
+            Console.WriteLine($"Credits     : {Credits}");
+            Console.WriteLine(new string('-', 40));
+        }
+
     }
 }
