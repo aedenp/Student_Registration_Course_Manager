@@ -1,6 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace Assignment_3_ProgrammingFunds
 {
@@ -11,7 +10,7 @@ namespace Assignment_3_ProgrammingFunds
         private string lastName;
         private string email;
 
-        // Public classes for encapsulation
+        // Public properties for encapsulation
         public int StudentID
         {   
             get {return studentID;}

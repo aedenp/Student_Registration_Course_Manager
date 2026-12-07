@@ -5,13 +5,28 @@ namespace Assignment_3_ProgrammingFunds
 {
     class Program
     {
-        static void Main(string[] args)
+        public static void RegisterStudent(List<Student> students)
         {
-            // 1. Create the Lists
-            //waiting for student list
-            List<Course> courses = new List<Course>();
+            try
+            {
+                Console.WriteLine("\n--- Register New Student ---");
 
-            bool running = true;
-        }    
+                Console.Write("Enter Student ID: ");
+
+                if (!int.TryParse(Console.ReadLine(), out int studentID))
+                {
+                    throw new FormatException("Student ID must be a number.");
+                }
+
+                // Checks for duplicated student ID's
+                foreach (Student student in students)
+                {
+                    if (student.StudentID == studentID)
+                    {
+                        throw new ArgumentException("Student ID already exists.");
+                    }
+                }
+
+            }    
     }
 }
