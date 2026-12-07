@@ -53,6 +53,15 @@ namespace Assignment_3_ProgrammingFunds
                 Console.WriteLine("Unexpected Error occured: " + ex.Message);
             }    
         }
+        static void Main(string[] args)
+        {
+            // Create student and course lists
+            List<Student> students = new List<Student>();
+            List<Course> courses = new List<Course>();
+
+            bool running = true;
+
+
         public static void DisplayAllStudents(List<Student> students)
         {
             try
