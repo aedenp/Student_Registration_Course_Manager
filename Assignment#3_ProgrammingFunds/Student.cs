@@ -64,11 +64,11 @@ namespace Assignment_3_ProgrammingFunds
         // display student info:
         public void DisplayStudentInfo()
         {
-            Console.WriteLine("**************************************");
+            Console.WriteLine("**********************************************");
             Console.WriteLine("Student ID: " + StudentID);
             Console.WriteLine("Name: " + FirstName + " " + LastName);
             Console.WriteLine("Email: " + Email);
-            Console.WriteLine("**************************************");
+            Console.WriteLine("**********************************************");
         }
     }
 }

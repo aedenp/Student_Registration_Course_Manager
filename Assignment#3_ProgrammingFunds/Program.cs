@@ -9,10 +9,8 @@ namespace Assignment_3_ProgrammingFunds
         {
             try
             {
-                Console.WriteLine("\n--- Register New Student ---");
-
+                Console.WriteLine("************** Register New Student **************");
                 Console.Write("Enter Student ID: ");
-
                 if (!int.TryParse(Console.ReadLine(), out int studentID))
                 {
                     throw new FormatException("Student ID must be a number.");
@@ -110,7 +108,7 @@ namespace Assignment_3_ProgrammingFunds
 
                     case "7":
                         running = false;
-                        Console.WriteLine("Thank you for using the system!");
+                        Console.WriteLine("Thank you for using the system!    - Aeden & Dale");
                         break;
 
                     default:
@@ -120,8 +118,7 @@ namespace Assignment_3_ProgrammingFunds
             }
         }
 
-
-        // Displays all registered students
+        // Displays all registered Students
         public static void DisplayAllStudents(List<Student> students)
         {
             try
@@ -140,6 +137,28 @@ namespace Assignment_3_ProgrammingFunds
             catch (Exception ex)
             {
                 Console.WriteLine("Error occured while displaying students: " + ex.Message);
+            }
+        }
+
+        // Displays all registered Courses
+        public static void DisplayAllCourses(List<Course> courses)
+        {
+            try
+            {
+                Console.WriteLine("************** Registered Courses **************");
+                if (courses.Count == 0)
+                {
+                    Console.WriteLine("No courses have been added yet, add a course to continue.");
+                    return;
+                }
+                foreach (Course course in courses)
+                {
+                    course.DisplayCourseInfo();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error occured whiledisplaying courses: " + ex.Message);
             }
         }
     }
