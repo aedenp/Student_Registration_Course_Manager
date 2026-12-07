@@ -53,5 +53,25 @@ namespace Assignment_3_ProgrammingFunds
                 Console.WriteLine("Unexpected Error occured: " + ex.Message);
             }    
         }
+        public static void DisplayAllStudents(List<Student> students)
+        {
+            try
+            {
+                Console.WriteLine("************** Registered Students **************");
+                if (students.Count == 0)
+                {
+                    Console.WriteLine("No students are registered yet.");
+                    return;
+                }
+                foreach (Student student in students)
+                {
+                    student.DisplayStudentInfo();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error occured while displaying students: " + ex.Message);
+            }
+        }
     }
 }
