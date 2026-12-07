@@ -42,14 +42,17 @@ namespace Assignment_3_ProgrammingFunds
             }
             catch (FormatException ex)
             {
+                // Handles format exceptions for invalid input:
                 Console.WriteLine("Input Error: " + ex.Message);
             }
             catch (ArgumentException ex)
             {
+                // Handles argument exceptions for validation errors:
                 Console.WriteLine("Registration Error: " + ex.Message);
             }
             catch (Exception ex)
             {
+                // Handles any other unexpected exceptions:
                 Console.WriteLine("Unexpected Error occured: " + ex.Message);
             }    
         }
@@ -63,20 +66,62 @@ namespace Assignment_3_ProgrammingFunds
             // Main menu loop:
             while (running)
             {
-                Console.WriteLine("*********************************************");
+                Console.WriteLine("**********************************************");
                 Console.WriteLine("         STUDENT REGISTRATION SYSTEM");
-                Console.WriteLine("*********************************************");
+                Console.WriteLine("**********************************************");
                 Console.WriteLine("  1. Register a Student");
                 Console.WriteLine("  2. Add a Course");
                 Console.WriteLine("  3. Enroll Student in a Course");
                 Console.WriteLine("  4. Display All Students");
                 Console.WriteLine("  5. Display All Courses");
                 Console.WriteLine("  6. Generate Student Registration Report");
-                Console.WriteLine("  7. Exit");
-                Console.WriteLine("*********************************************");
+                Console.WriteLine("  7. Exit Menu");
+                Console.WriteLine("**********************************************");
                 Console.Write("Enter your choice: ");
 
+                string choice = Console.ReadLine() ?? "";
 
+                // User choise switch statement:
+                switch (choice)
+                {
+                    case "1":
+                        RegisterStudent(students);
+                        break;
+
+                    case "2":
+                        Console.WriteLine("Add Course selected.");
+                        break;
+
+                    case "3":
+                        Console.WriteLine("Enroll Student in a Course selected.");
+                        break;
+                        
+                    case "4":
+                        DisplayAllStudents(students);
+                        break;
+
+                    case "5":
+                        DisplayAllCourses(courses);
+                        break;
+
+                    case "6":
+                        Console.WriteLine("Generate Student Registration Report selected.");
+                        break;
+
+                    case "7":
+                        running = false;
+                        Console.WriteLine("Thank you for using the system!");
+                        break;
+
+                    default:
+                        Console.WriteLine("This option is not implemented yet.");
+                        break;
+                }
+            }
+        }
+
+
+        // Displays all registered students
         public static void DisplayAllStudents(List<Student> students)
         {
             try
