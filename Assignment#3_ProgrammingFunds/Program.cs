@@ -55,11 +55,26 @@ namespace Assignment_3_ProgrammingFunds
         }
         static void Main(string[] args)
         {
-            // Create student and course lists
+            // Create student and course lists:
             List<Student> students = new List<Student>();
             List<Course> courses = new List<Course>();
 
             bool running = true;
+            // Main menu loop:
+            while (running)
+            {
+                Console.WriteLine("*********************************************");
+                Console.WriteLine("         STUDENT REGISTRATION SYSTEM");
+                Console.WriteLine("*********************************************");
+                Console.WriteLine("  1. Register a Student");
+                Console.WriteLine("  2. Add a Course");
+                Console.WriteLine("  3. Enroll Student in a Course");
+                Console.WriteLine("  4. Display All Students");
+                Console.WriteLine("  5. Display All Courses");
+                Console.WriteLine("  6. Generate Student Registration Report");
+                Console.WriteLine("  7. Exit");
+                Console.WriteLine("*********************************************");
+                Console.Write("Enter your choice: ");
 
 
         public static void DisplayAllStudents(List<Student> students)
