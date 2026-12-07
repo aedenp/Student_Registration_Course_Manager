@@ -27,6 +27,23 @@ namespace Assignment_3_ProgrammingFunds
                     }
                 }
 
-            }    
+                Console.Write("Enter First Name: ");
+                string firstName = Console.ReadLine() ?? "";
+
+                Console.Write("Enter Last Name: ");
+                string lastName = Console.ReadLine() ?? "";
+
+                Console.Write("Enter Email: ");
+                string email = Console.ReadLine() ?? "";
+
+                Student newStudent = new Student(studentID, firstName, lastName, email);
+                students.Add(newStudent);
+                Console.WriteLine("Student registered successfully.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error registering student: " + ex.Message);
+            }
+        }
     }
 }
