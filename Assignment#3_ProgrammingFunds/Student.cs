@@ -10,5 +10,18 @@ namespace Assignment_3_ProgrammingFunds
         private string firstName;
         private string lastName;
         private string email;
+
+        // Public classes for encapsulation
+        public int StudentID
+        {
+            get { return studentID; }
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentException("Student ID must be greater than zero.");
+                studentID = value;
+            }
+
+        }
     }
 }
