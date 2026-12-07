@@ -15,8 +15,7 @@ namespace Assignment_3_ProgrammingFunds
         public int StudentID
         {   
             get {return studentID;}
-            set
-            {
+            set{
                 if (value <= 0)
                     throw new ArgumentException("Student ID must be greater than zero. Verify your input.");
                 studentID = value;
@@ -25,8 +24,7 @@ namespace Assignment_3_ProgrammingFunds
         public string LastName
         {
             get {return lastName;}
-            set
-            {
+            set{
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Last name can't be left blank.");
                 lastName = value.Trim();
@@ -35,8 +33,7 @@ namespace Assignment_3_ProgrammingFunds
         public string Email
         {
             get {return email;}
-            set
-            {
+            set{
                 if (string.IsNullOrWhiteSpace(value) || !value.Contains("@") || !value.Contains("."))
                     throw new ArgumentException("Email address is not valid.");
                 email = value.Trim();
