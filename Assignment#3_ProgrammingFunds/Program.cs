@@ -40,10 +40,18 @@ namespace Assignment_3_ProgrammingFunds
                 students.Add(newStudent);
                 Console.WriteLine("Student registered successfully.");
             }
+            catch (FormatException ex)
+            {
+                Console.WriteLine("Input Error: " + ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine("Registration Error: " + ex.Message);
+            }
             catch (Exception ex)
             {
-                Console.WriteLine("Error registering student: " + ex.Message);
-            }
+                Console.WriteLine("Unexpected Error occured: " + ex.Message);
+            }    
         }
     }
 }
