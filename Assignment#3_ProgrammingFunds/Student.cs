@@ -21,6 +21,15 @@ namespace Assignment_3_ProgrammingFunds
                 studentID = value;
             }
         }
+        public string FirstName
+        {
+            get { return firstName; }
+            set{
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("First name can't be left blank.");
+                firstName = value.Trim();
+            }
+        }
         public string LastName
         {
             get {return lastName;}
@@ -38,6 +47,25 @@ namespace Assignment_3_ProgrammingFunds
                     throw new ArgumentException("Email address is not valid.");
                 email = value.Trim();
             }
+        }
+
+        // New object:
+        public Student(int studentID, string firstName, string lastName, string email)
+        {
+            StudentID = studentID;
+            FirstName = firstName;
+            LastName = lastName;
+            Email = email;
+        }
+
+        // display student info:
+        public void DisplayStudentInfo()
+        {
+            Console.WriteLine("**************************************");
+            Console.WriteLine("Student ID: " + StudentID);
+            Console.WriteLine("Name: " + FirstName + " " + LastName);
+            Console.WriteLine("Email: " + Email);
+            Console.WriteLine("**************************************");
         }
     }
 }
