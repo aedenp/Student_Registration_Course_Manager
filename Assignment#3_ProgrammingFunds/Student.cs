@@ -13,25 +13,34 @@ namespace Assignment_3_ProgrammingFunds
 
         // Public classes for encapsulation
         public int StudentID
-        {   get { return studentID; }
+        {   
+            get {return studentID;}
             set
             {
                 if (value <= 0)
-                    throw new ArgumentException("Student ID must be greater than zero.");
+                    throw new ArgumentException("Student ID must be greater than zero. Verify your input.");
                 studentID = value;
             }
         }
         public string LastName
         {
-            get { return lastName; }
+            get {return lastName;}
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Last name cannot be empty.");
-
+                    throw new ArgumentException("Last name can't be left blank.");
                 lastName = value.Trim();
             }
         }
-
+        public string Email
+        {
+            get {return email;}
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || !value.Contains("@") || !value.Contains("."))
+                    throw new ArgumentException("Email address is not valid.");
+                email = value.Trim();
+            }
+        }
     }
 }
