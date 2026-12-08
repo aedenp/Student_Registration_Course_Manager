@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using System.Collections.Generic;
 
 namespace Assignment_3_ProgrammingFunds
@@ -79,13 +80,13 @@ namespace Assignment_3_ProgrammingFunds
                         break;
 
                     case "2":
-                        Console.WriteLine("Add Course selected.");
+                        AddCourse(courses);
                         break;
 
                     case "3":
-                        Console.WriteLine("Enroll Student in a Course selected.");
+                        EnrollStudent(students, courses);
                         break;
-                        
+
                     case "4":
                         DisplayAllStudents(students);
                         break;
@@ -95,7 +96,7 @@ namespace Assignment_3_ProgrammingFunds
                         break;
 
                     case "6":
-                        Console.WriteLine("Generate Student Registration Report selected.");
+                        GenerateReport(students, courses);
                         break;
 
                     case "7":
@@ -227,6 +228,91 @@ namespace Assignment_3_ProgrammingFunds
             courses.Add(newCourse);
 
             Console.WriteLine("\nCourse added successfully!");
+        }
+
+        public static void EnrollStudent(List<Student> students, List<Course> courses)
+        {
+            Console.WriteLine("\n--- Enroll Student in a Course ---");
+
+            Console.Write("Enter Student ID: ");
+            if (!int.TryParse(Console.ReadLine(), out int studentID))
+            {
+                Console.WriteLine("Error: Invalid ID format.");
+                return;
+            }
+
+            Student targetStudent = null;
+            foreach (Student s in students)
+            {
+                if (s.StudentID == studentID) { targetStudent = s; break; }
+            }
+
+            if (targetStudent == null)
+            {
+                Console.WriteLine("Error: Student not found.");
+                return;
+            }
+
+            Console.Write("Enter Course Code: ");
+            string courseCode = Console.ReadLine().Trim();
+
+            Course targetCourse = FindCourseByCode(courses, courseCode);
+
+            if (targetCourse == null)
+            {
+                Console.WriteLine("Error: Course not found.");
+                return;
+            }
+
+            if (targetStudent.RegisteredCourses.Contains(targetCourse.CourseCode))
+            {
+                Console.WriteLine("Error: Student is already enrolled in this course.");
+                return;
+            }
+
+            targetStudent.EnrollInCourse(targetCourse.CourseCode);
+            Console.WriteLine($"\nSuccess! {targetStudent.FirstName} {targetStudent.LastName} successfully enrolled in {targetCourse.CourseName}!");
+        }
+
+        public static void GenerateReport(List<Student> students, List<Course> courses)
+        {
+            if (students.Count == 0)
+            {
+                Console.WriteLine("No students have been registered yet.");
+                return;
+            }
+
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("========================================");
+            sb.AppendLine("       STUDENT REGISTRATION REPORT");
+            sb.AppendLine("========================================");
+
+            foreach (Student s in students)
+            {
+                sb.AppendLine($"\nStudent ID: {s.StudentID}");
+                sb.AppendLine($"Name: {s.FirstName} {s.LastName}");
+                sb.AppendLine($"Email: {s.Email}");
+                sb.AppendLine($"Program: {s.ProgramName}");
+                sb.AppendLine("\nRegistered Courses:");
+
+                if (s.RegisteredCourses.Count == 0)
+                {
+                    sb.AppendLine("- No courses registered");
+                }
+                else
+                {
+                    foreach (string code in s.RegisteredCourses)
+                    {
+                        Course c = FindCourseByCode(courses, code);
+                        if (c != null) sb.AppendLine($"- {c.CourseCode} - {c.CourseName}");
+                        else sb.AppendLine($"- {code}");
+                    }
+                }
+                sb.AppendLine("\n----------------------------------------");
+            }
+
+            Console.WriteLine(sb.ToString());
         }
 
     }
