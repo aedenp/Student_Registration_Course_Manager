@@ -9,14 +9,13 @@ namespace Assignment_3_ProgrammingFunds
         {
             try
             {
-                Console.WriteLine("************** Register New Student **************");
+                Console.WriteLine("\n************** Register New Student **************");
                 Console.Write("Enter Student ID: ");
                 if (!int.TryParse(Console.ReadLine(), out int studentID))
                 {
                     throw new FormatException("Student ID must be a number.");
                 }
 
-                // Checks for duplicated student ID's
                 foreach (Student student in students)
                 {
                     if (student.StudentID == studentID)
@@ -34,25 +33,18 @@ namespace Assignment_3_ProgrammingFunds
                 Console.Write("Enter Email: ");
                 string email = Console.ReadLine() ?? "";
 
-                Student newStudent = new Student(studentID, firstName, lastName, email);
+                // ADDED: Ask for Program Name
+                Console.Write("Enter Program Name: ");
+                string programName = Console.ReadLine() ?? "";
+
+                // UPDATED: Pass programName into the constructor
+                Student newStudent = new Student(studentID, firstName, lastName, email, programName);
                 students.Add(newStudent);
                 Console.WriteLine("Student registered successfully.");
             }
-            catch (FormatException ex)
-            {
-                // Handles format exceptions for invalid input:
-                Console.WriteLine("Input Error: " + ex.Message);
-            }
-            catch (ArgumentException ex)
-            {
-                // Handles argument exceptions for validation errors:
-                Console.WriteLine("Registration Error: " + ex.Message);
-            }
-            catch (Exception ex)
-            {
-                // Handles any other unexpected exceptions:
-                Console.WriteLine("Unexpected Error occured: " + ex.Message);
-            }    
+            catch (FormatException ex) { Console.WriteLine("Input Error: " + ex.Message); }
+            catch (ArgumentException ex) { Console.WriteLine("Registration Error: " + ex.Message); }
+            catch (Exception ex) { Console.WriteLine("Unexpected Error occured: " + ex.Message); }
         }
         static void Main(string[] args)
         {
