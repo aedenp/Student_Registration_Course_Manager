@@ -153,5 +153,81 @@ namespace Assignment_3_ProgrammingFunds
                 Console.WriteLine("Error occured whiledisplaying courses: " + ex.Message);
             }
         }
+
+       
+        static Course FindCourseByCode(List<Course> courses, string code)
+        {
+            foreach (Course c in courses)
+            {
+                if (c.CourseCode.Equals(code, StringComparison.OrdinalIgnoreCase))
+                {
+                    return c;
+                }
+            }
+            return null;
+        }
+
+        static void AddCourse(List<Course> courses)
+        {
+            Console.WriteLine("\n--- Add a Course ---");
+
+            // 1. Get Course Code
+            Console.Write("Enter Course Code: ");
+            string code = Console.ReadLine().Trim();
+
+            if (string.IsNullOrWhiteSpace(code))
+            {
+                Console.WriteLine("Error: Course code cannot be empty.");
+                return;
+            }
+
+            // 2. Check for duplicates
+            if (FindCourseByCode(courses, code) != null)
+            {
+                Console.WriteLine($"Error: A course with code '{code}' already exists.");
+                return;
+            }
+
+            // 3. Get Course Name
+            Console.Write("Enter Course Name: ");
+            string name = Console.ReadLine().Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Error: Course name cannot be empty.");
+                return;
+            }
+
+            // 4. Get Credits (with Exception Handling)
+            int credits;
+            try
+            {
+                Console.Write("Enter Credits (1-6): ");
+                credits = int.Parse(Console.ReadLine());
+
+                if (credits < 1 || credits > 6)
+                {
+                    Console.WriteLine("Error: Credits must be a number between 1 and 6.");
+                    return;
+                }
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Error: Credits must be a valid number. (Letters are not allowed)");
+                return;
+            }
+            catch (OverflowException)
+            {
+                Console.WriteLine("Error: That number is too large.");
+                return;
+            }
+
+            // 5. Create and add the course
+            Course newCourse = new Course(code, name, credits);
+            courses.Add(newCourse);
+
+            Console.WriteLine("\nCourse added successfully!");
+        }
+
     }
 }
