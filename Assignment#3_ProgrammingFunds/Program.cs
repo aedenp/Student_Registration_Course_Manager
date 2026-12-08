@@ -6,17 +6,21 @@ namespace Assignment_3_ProgrammingFunds
 {
     class Program
     {
+        // Handles the registration of a new student
         public static void RegisterStudent(List<Student> students)
         {
             try
             {
                 Console.WriteLine("\n************** Register New Student **************");
                 Console.Write("Enter Student ID: ");
+
+                // Validate that the ID is a valid integer
                 if (!int.TryParse(Console.ReadLine(), out int studentID))
                 {
                     throw new FormatException("Student ID must be a number.");
                 }
 
+                // Check for duplicate Student IDs
                 foreach (Student student in students)
                 {
                     if (student.StudentID == studentID)
@@ -34,11 +38,10 @@ namespace Assignment_3_ProgrammingFunds
                 Console.Write("Enter Email: ");
                 string email = Console.ReadLine() ?? "";
 
-                // ADDED: Ask for Program Name
                 Console.Write("Enter Program Name: ");
                 string programName = Console.ReadLine() ?? "";
 
-                // UPDATED: Pass programName into the constructor
+                // Create the new student object and add it to the list
                 Student newStudent = new Student(studentID, firstName, lastName, email, programName);
                 students.Add(newStudent);
                 Console.WriteLine("Student registered successfully.");
@@ -47,16 +50,19 @@ namespace Assignment_3_ProgrammingFunds
             catch (ArgumentException ex) { Console.WriteLine("Registration Error: " + ex.Message); }
             catch (Exception ex) { Console.WriteLine("Unexpected Error occured: " + ex.Message); }
         }
+
         static void Main(string[] args)
         {
-            // Create student and course lists:
+            // Initialize lists to store multiple Student and Course objects
             List<Student> students = new List<Student>();
             List<Course> courses = new List<Course>();
 
             bool running = true;
-            // Main menu loop:
+
+            // Main application loop
             while (running)
             {
+                // Display the main menu
                 Console.WriteLine("**********************************************");
                 Console.WriteLine("         STUDENT REGISTRATION SYSTEM");
                 Console.WriteLine("**********************************************");
@@ -72,7 +78,7 @@ namespace Assignment_3_ProgrammingFunds
 
                 string choice = Console.ReadLine() ?? "";
 
-                // User choise switch statement:
+                // Process the user's menu selection
                 switch (choice)
                 {
                     case "1":
@@ -111,7 +117,7 @@ namespace Assignment_3_ProgrammingFunds
             }
         }
 
-        // Displays all registered Students
+        // Loops through the students list and displays each student's info
         public static void DisplayAllStudents(List<Student> students)
         {
             try
@@ -133,7 +139,7 @@ namespace Assignment_3_ProgrammingFunds
             }
         }
 
-        // Displays all registered Courses
+        // Loops through the courses list and displays each course's info
         public static void DisplayAllCourses(List<Course> courses)
         {
             try
@@ -151,15 +157,16 @@ namespace Assignment_3_ProgrammingFunds
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error occured whiledisplaying courses: " + ex.Message);
+                Console.WriteLine("Error occured while displaying courses: " + ex.Message);
             }
         }
 
-       
+        // Helper method to search for a course by its course code
         static Course FindCourseByCode(List<Course> courses, string code)
         {
             foreach (Course c in courses)
             {
+                // StringComparison.OrdinalIgnoreCase makes the search case-insensitive
                 if (c.CourseCode.Equals(code, StringComparison.OrdinalIgnoreCase))
                 {
                     return c;
@@ -168,11 +175,12 @@ namespace Assignment_3_ProgrammingFunds
             return null;
         }
 
+        // Handles adding a new course to the system
         static void AddCourse(List<Course> courses)
         {
             Console.WriteLine("\n--- Add a Course ---");
 
-            // 1. Get Course Code
+            // 1. Get and validate Course Code
             Console.Write("Enter Course Code: ");
             string code = Console.ReadLine().Trim();
 
@@ -182,14 +190,14 @@ namespace Assignment_3_ProgrammingFunds
                 return;
             }
 
-            // 2. Check for duplicates
+            // 2. Check for duplicate course codes
             if (FindCourseByCode(courses, code) != null)
             {
                 Console.WriteLine($"Error: A course with code '{code}' already exists.");
                 return;
             }
 
-            // 3. Get Course Name
+            // 3. Get and validate Course Name
             Console.Write("Enter Course Name: ");
             string name = Console.ReadLine().Trim();
 
@@ -199,7 +207,7 @@ namespace Assignment_3_ProgrammingFunds
                 return;
             }
 
-            // 4. Get Credits (with Exception Handling)
+            // 4. Get and validate Credits using exception handling
             int credits;
             try
             {
@@ -223,17 +231,19 @@ namespace Assignment_3_ProgrammingFunds
                 return;
             }
 
-            // 5. Create and add the course
+            // 5. Create the new course object and add it to the list
             Course newCourse = new Course(code, name, credits);
             courses.Add(newCourse);
 
             Console.WriteLine("\nCourse added successfully!");
         }
 
+        // Handles enrolling a student in a specific course
         public static void EnrollStudent(List<Student> students, List<Course> courses)
         {
             Console.WriteLine("\n--- Enroll Student in a Course ---");
 
+            // 1. Find the student
             Console.Write("Enter Student ID: ");
             if (!int.TryParse(Console.ReadLine(), out int studentID))
             {
@@ -253,6 +263,7 @@ namespace Assignment_3_ProgrammingFunds
                 return;
             }
 
+            // 2. Find the course
             Console.Write("Enter Course Code: ");
             string courseCode = Console.ReadLine().Trim();
 
@@ -264,16 +275,19 @@ namespace Assignment_3_ProgrammingFunds
                 return;
             }
 
+            // 3. Prevent duplicate enrollments
             if (targetStudent.RegisteredCourses.Contains(targetCourse.CourseCode))
             {
                 Console.WriteLine("Error: Student is already enrolled in this course.");
                 return;
             }
 
+            // 4. Enroll the student
             targetStudent.EnrollInCourse(targetCourse.CourseCode);
             Console.WriteLine($"\nSuccess! {targetStudent.FirstName} {targetStudent.LastName} successfully enrolled in {targetCourse.CourseName}!");
         }
 
+        // Generates a formatted report of all students using StringBuilder
         public static void GenerateReport(List<Student> students, List<Course> courses)
         {
             if (students.Count == 0)
@@ -282,12 +296,15 @@ namespace Assignment_3_ProgrammingFunds
                 return;
             }
 
+            // Initialize the StringBuilder to build the report text
             StringBuilder sb = new StringBuilder();
 
+            // Append the report header
             sb.AppendLine("========================================");
             sb.AppendLine("       STUDENT REGISTRATION REPORT");
             sb.AppendLine("========================================");
 
+            // Loop through each student to build their section of the report
             foreach (Student s in students)
             {
                 sb.AppendLine($"\nStudent ID: {s.StudentID}");
@@ -296,12 +313,14 @@ namespace Assignment_3_ProgrammingFunds
                 sb.AppendLine($"Program: {s.ProgramName}");
                 sb.AppendLine("\nRegistered Courses:");
 
+                // Check if the student has any courses registered
                 if (s.RegisteredCourses.Count == 0)
                 {
                     sb.AppendLine("- No courses registered");
                 }
                 else
                 {
+                    // Loop through the student's courses and find their names
                     foreach (string code in s.RegisteredCourses)
                     {
                         Course c = FindCourseByCode(courses, code);
@@ -312,8 +331,8 @@ namespace Assignment_3_ProgrammingFunds
                 sb.AppendLine("\n----------------------------------------");
             }
 
+            // Print the final report to the console
             Console.WriteLine(sb.ToString());
         }
-
     }
 }

@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Dale Andre Jayaweera\\source\\repos\\Student_Registration_Course_Manager\\",
+  "WorkspaceRootPath": "C:\\Users\\cactu\\source\\repos\\Student_Registration_Course_Manager\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{02EEB81E-47B2-BE04-DA24-FE15ADA6E63A}|Assignment#3_ProgrammingFunds\\Assignment#3_ProgrammingFunds.csproj|c:\\users\\dale andre jayaweera\\source\\repos\\student_registration_course_manager\\assignment#3_programmingfunds\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{02EEB81E-47B2-BE04-DA24-FE15ADA6E63A}|Assignment#3_ProgrammingFunds\\Assignment#3_ProgrammingFunds.csproj|c:\\users\\cactu\\source\\repos\\student_registration_course_manager\\assignment#3_programmingfunds\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02EEB81E-47B2-BE04-DA24-FE15ADA6E63A}|Assignment#3_ProgrammingFunds\\Assignment#3_ProgrammingFunds.csproj|solutionrelative:assignment#3_programmingfunds\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{02EEB81E-47B2-BE04-DA24-FE15ADA6E63A}|Assignment#3_ProgrammingFunds\\Assignment#3_ProgrammingFunds.csproj|c:\\users\\dale andre jayaweera\\source\\repos\\student_registration_course_manager\\assignment#3_programmingfunds\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{02EEB81E-47B2-BE04-DA24-FE15ADA6E63A}|Assignment#3_ProgrammingFunds\\Assignment#3_ProgrammingFunds.csproj|c:\\users\\cactu\\source\\repos\\student_registration_course_manager\\assignment#3_programmingfunds\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02EEB81E-47B2-BE04-DA24-FE15ADA6E63A}|Assignment#3_ProgrammingFunds\\Assignment#3_ProgrammingFunds.csproj|solutionrelative:assignment#3_programmingfunds\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -24,25 +24,24 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "Student.cs",
-              "DocumentMoniker": "C:\\Users\\Dale Andre Jayaweera\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Student.cs",
+              "DocumentMoniker": "C:\\Users\\cactu\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Student.cs",
               "RelativeDocumentMoniker": "Assignment#3_ProgrammingFunds\\Student.cs",
-              "ToolTip": "C:\\Users\\Dale Andre Jayaweera\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Student.cs",
+              "ToolTip": "C:\\Users\\cactu\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Student.cs",
               "RelativeToolTip": "Assignment#3_ProgrammingFunds\\Student.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAADwv0AAAAAoAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T14:10:42.217Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-08T14:34:22.487Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Dale Andre Jayaweera\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\cactu\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Program.cs",
               "RelativeDocumentMoniker": "Assignment#3_ProgrammingFunds\\Program.cs",
-              "ToolTip": "C:\\Users\\Dale Andre Jayaweera\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Program.cs*",
-              "RelativeToolTip": "Assignment#3_ProgrammingFunds\\Program.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABJAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\cactu\\source\\repos\\Student_Registration_Course_Manager\\Assignment#3_ProgrammingFunds\\Program.cs",
+              "RelativeToolTip": "Assignment#3_ProgrammingFunds\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T14:27:18.452Z",
               "EditorCaption": ""
